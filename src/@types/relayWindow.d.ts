@@ -5,7 +5,7 @@ import type { Keybind } from "./keybind.js";
 import type { Settings } from "./settings.js";
 import type { ThemeManifest } from "./themeManifest.js";
 
-export interface LegcordPluginInfo {
+export interface RelayPluginInfo {
     id: string;
     name: string;
     version: string;
@@ -20,7 +20,7 @@ export interface LegcordPluginInfo {
     hasRenderer: boolean;
 }
 
-export interface LegcordWindow {
+export interface RelayWindow {
     window: {
         show: () => void;
         hide: () => void;
@@ -107,12 +107,12 @@ export interface LegcordWindow {
         restore(): Promise<string>;
     };
     plugins: {
-        list: () => Promise<LegcordPluginInfo[]>;
+        list: () => Promise<RelayPluginInfo[]>;
         setEnabled: (id: string, enabled: boolean) => Promise<{ ok: boolean }>;
         reload: (id: string) => Promise<{ ok: boolean }>;
         openFolder: () => void;
     };
-    /** Plugin storage API. Requires user to enable "Extended plugin abilities" in Legcord settings. */
+    /** Plugin storage API. Requires user to enable "Extended plugin abilities" in Relay settings. */
     fs: {
         writeFile: (
             pluginId: string,
@@ -131,7 +131,7 @@ export interface DetectedGame {
     id: number;
 }
 
-export interface LegcordRPC {
+export interface RelayRPC {
     lastDetectedGames: DetectedGame[];
     onLastDetectedUpdate: ((list: DetectedGame[]) => void) | null;
     listen: (msg: {
@@ -145,6 +145,6 @@ export interface LegcordRPC {
 
 declare global {
     interface Window {
-        legcordRPC?: LegcordRPC;
+        relayRPC?: RelayRPC;
     }
 }

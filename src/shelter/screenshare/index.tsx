@@ -54,17 +54,17 @@ function onStreamEnd(dispatch: StreamDispatch) {
     // @ts-expect-error fix types
     const currentUserId = UserStore.getCurrentUser().id;
     if (dispatch.reason === "user_requested" && owner === currentUserId) {
-        window.legcord.screenshare.venmicStop();
+        window.relay.screenshare.venmicStop();
     }
 }
 
 export function onLoad() {
-    log("Legcord Screenshare Module");
-    store.i18n = window.legcord.translations;
-    window.legcord.screenshare.getSources(async (_event: Electron.IpcRendererEvent, sources: IPCSources[]) => {
+    log("Relay Screenshare Module");
+    store.i18n = window.relay.translations;
+    window.relay.screenshare.getSources(async (_event: Electron.IpcRendererEvent, sources: IPCSources[]) => {
         let audioSources: Node[] | undefined;
-        if (window.legcord.platform === "linux") {
-            const venmic = await window.legcord.screenshare.venmicList();
+        if (window.relay.platform === "linux") {
+            const venmic = await window.relay.screenshare.venmicList();
             if (venmic.ok) {
                 audioSources = venmic.targets;
                 console.log(`Venmic audio source targets: ${audioSources.map((node) => node["node.name"])}`);

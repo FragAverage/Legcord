@@ -1,5 +1,5 @@
 import { createSignal, For, onMount, Show } from "solid-js";
-import type { LegcordPluginInfo } from "../../../@types/legcordWindow.js";
+import type { RelayPluginInfo } from "../../../@types/relayWindow.js";
 import { PluginCard } from "../components/PluginCard.jsx";
 
 const {
@@ -7,7 +7,7 @@ const {
 } = shelter;
 
 export function PluginsPage() {
-    const [plugins, setPlugins] = createSignal<LegcordPluginInfo[]>([]);
+    const [plugins, setPlugins] = createSignal<RelayPluginInfo[]>([]);
     const [busyIds, setBusyIds] = createSignal<string[]>([]);
 
     const setBusy = (pluginId: string, state: boolean) => {
@@ -22,23 +22,23 @@ export function PluginsPage() {
     const isBusy = (pluginId: string) => busyIds().includes(pluginId);
 
     const refreshPlugins = async () => {
-        const list = await window.legcord.plugins.list();
+        const list = await window.relay.plugins.list();
         setPlugins(list);
     };
 
-    const onToggle = async (plugin: LegcordPluginInfo, enabled: boolean) => {
+    const onToggle = async (plugin: RelayPluginInfo, enabled: boolean) => {
         setBusy(plugin.id, true);
         try {
             if (enabled && !plugin.compatible) {
                 showToast({
                     title: "Plugins",
                     content:
-                        plugin.compatibilityMessage ?? `${plugin.name} is not compatible with this Legcord version.`,
+                        plugin.compatibilityMessage ?? `${plugin.name} is not compatible with this Relay version.`,
                     duration: 3500,
                 });
                 return;
             }
-            const result = await window.legcord.plugins.setEnabled(plugin.id, enabled);
+            const result = await window.relay.plugins.setEnabled(plugin.id, enabled);
             if (!result.ok) {
                 showToast({
                     title: "Plugins",
@@ -52,10 +52,10 @@ export function PluginsPage() {
         }
     };
 
-    const onReload = async (plugin: LegcordPluginInfo) => {
+    const onReload = async (plugin: RelayPluginInfo) => {
         setBusy(plugin.id, true);
         try {
-            const result = await window.legcord.plugins.reload(plugin.id);
+            const result = await window.relay.plugins.reload(plugin.id);
             showToast({
                 title: "Plugins",
                 content: result.ok ? `Reloaded ${plugin.name}.` : `Failed to reload ${plugin.name}.`,
@@ -79,7 +79,7 @@ export function PluginsPage() {
                 <Button size={ButtonSizes.LARGE} onClick={() => void refreshPlugins()}>
                     Refresh List
                 </Button>
-                <Button size={ButtonSizes.LARGE} onClick={window.legcord.plugins.openFolder}>
+                <Button size={ButtonSizes.LARGE} onClick={window.relay.plugins.openFolder}>
                     Open Plugins Folder
                 </Button>
             </div>

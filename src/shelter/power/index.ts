@@ -5,15 +5,15 @@ const {
 
 function track(payload: { event: string; properties: { enabled: string } }) {
     if (payload.event === "join_voice_channel") {
-        window.legcord.power.setPowerSaving(true);
+        window.relay.power.setPowerSaving(true);
     } else if (payload.event === "leave_voice_channel") {
-        window.legcord.power.setPowerSaving(false);
+        window.relay.power.setPowerSaving(false);
     }
 }
 
 export function onLoad() {
-    const settings = window.legcord.settings.getConfig();
+    const settings = window.relay.settings.getConfig();
     if (!settings.blockPowerSavingInVoiceChat) return;
-    log("Legcord Power Integration");
+    log("Relay Power Integration");
     dispatcher.subscribe("TRACK", track);
 }

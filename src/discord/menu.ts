@@ -35,7 +35,7 @@ export function setMenu(): void {
 
     const template: MenuItemConstructorOptions[] = [
         {
-            label: getLang("menu-legcord"),
+            label: getLang("menu-relay"),
             submenu: [
                 { label: getLang("menu-about"), role: "about" },
                 { type: "separator" },

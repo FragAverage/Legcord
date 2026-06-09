@@ -1,4 +1,4 @@
-import type { LegcordWindow } from "../../@types/legcordWindow.js";
+import type { RelayWindow } from "../../@types/relayWindow.js";
 import "./bridge.js";
 import "./mods/shelter.mjs";
 import "./mods/vencord.mjs";
@@ -10,10 +10,10 @@ import "./newTitlebar.mjs";
 import "./titlebar.mjs";
 import "./themes.js";
 
-console.log("Legcord");
+console.log("Relay");
 window.localStorage.setItem("hideNag", "true");
 declare global {
     interface Window {
-        legcord: LegcordWindow;
+        relay: RelayWindow;
     }
 }

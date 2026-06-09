@@ -28,8 +28,8 @@ export function SettingsPage() {
                 </Header>
                 <p>{store.i18n["settings-firstTimeCrash-desc"]}</p>
                 <br />
-                <Button size={ButtonSizes.MAX} onClick={() => window.legcord.restart()}>
-                    Restart Legcord
+                <Button size={ButtonSizes.MAX} onClick={() => window.relay.restart()}>
+                    Restart Relay
                 </Button>
             </>
         );
@@ -109,8 +109,8 @@ export function SettingsPage() {
                     <Show
                         when={
                             store.settings.transparency !== "none" &&
-                            window.legcord.platform === "darwin" &&
-                            Number.parseInt(window.legcord.osRelease, 10) >= 25
+                            window.relay.platform === "darwin" &&
+                            Number.parseInt(window.relay.osRelease, 10) >= 25
                         }
                     >
                         <div
@@ -130,7 +130,7 @@ export function SettingsPage() {
                         label: store.i18n["settings-transparency-universal"],
                         value: "universal",
                     },
-                    ...(window.legcord.platform === "win32" || window.legcord.platform === "darwin"
+                    ...(window.relay.platform === "win32" || window.relay.platform === "darwin"
                         ? [
                               {
                                   label: store.i18n["settings-transparency-modern"],
@@ -143,7 +143,7 @@ export function SettingsPage() {
             />
             <Show
                 when={
-                    window.legcord.platform === "win32" &&
+                    window.relay.platform === "win32" &&
                     isMinWindowsVersion(10, 0, 22000) &&
                     store.settings.transparency === "modern"
                 }
@@ -162,7 +162,7 @@ export function SettingsPage() {
                     ]}
                 />
             </Show>
-            <Show when={window.legcord.platform === "darwin"}>
+            <Show when={window.relay.platform === "darwin"}>
                 <SwitchItem
                     note={store.i18n["settings-bounceOnPing-desc"]}
                     value={settings.bounceOnPing}
@@ -259,7 +259,7 @@ export function SettingsPage() {
             >
                 {store.i18n["settings-useSystemCssEditor"]}
             </SwitchItem>
-            <Show when={window.legcord.platform === "darwin"}>
+            <Show when={window.relay.platform === "darwin"}>
                 <SwitchItem
                     note={store.i18n["settings-useMacSystemPicker-desc"]}
                     value={settings.useMacSystemPicker}
@@ -361,7 +361,7 @@ export function SettingsPage() {
                 >
                     {store.i18n["settings-processScanning"]}
                 </SwitchItem>
-                <Show when={window.legcord.platform === "win32"}>
+                <Show when={window.relay.platform === "win32"}>
                     <SwitchItem
                         note={store.i18n["settings-windowsLegacyScanning-desc"]}
                         value={settings.windowsLegacyScanning}
@@ -380,7 +380,7 @@ export function SettingsPage() {
             <Header class={classes.category} tag={HeaderTags.H5}>
                 {store.i18n["settings-category-debug"]}
             </Header>
-            <Show when={window.legcord.platform === "linux"}>
+            <Show when={window.relay.platform === "linux"}>
                 <SwitchItem
                     note={store.i18n["settings-venmic-deviceSelect-desc"]}
                     value={settings.audio.deviceSelect}
@@ -495,7 +495,7 @@ export function SettingsPage() {
             >
                 {store.i18n["settings-hardwareAcceleration"]}
             </SwitchItem>
-            <Show when={window.legcord.platform === "linux"}>
+            <Show when={window.relay.platform === "linux"}>
                 <SwitchItem
                     note={store.i18n["settings-vaapi-desc"]}
                     value={settings.vaapi}
@@ -578,19 +578,19 @@ export function SettingsPage() {
                     {store.i18n["settings-mod-custom"]}
                 </SwitchItem>
             </Show>
-            <Button size={ButtonSizes.MAX} onClick={window.legcord.settings.openCustomIconDialog}>
+            <Button size={ButtonSizes.MAX} onClick={window.relay.settings.openCustomIconDialog}>
                 {store.i18n["settings-openCustomIconDialog"]}
             </Button>
             <br />
-            <Button size={ButtonSizes.MAX} onClick={window.legcord.settings.openStorageFolder}>
+            <Button size={ButtonSizes.MAX} onClick={window.relay.settings.openStorageFolder}>
                 {store.i18n["settings-storageFolder"]}
             </Button>
             <br />
-            <Button size={ButtonSizes.MAX} onClick={window.legcord.settings.copyDebugInfo}>
+            <Button size={ButtonSizes.MAX} onClick={window.relay.settings.copyDebugInfo}>
                 {store.i18n["settings-copyDebugInfo"]}
             </Button>
             <br />
-            <Button size={ButtonSizes.MAX} onClick={window.legcord.settings.copyGPUInfo}>
+            <Button size={ButtonSizes.MAX} onClick={window.relay.settings.copyGPUInfo}>
                 {store.i18n["settings-copyGPUInfo"]}
             </Button>
             <br />

@@ -17,7 +17,7 @@ if (ipcRenderer.sendSync("setup-getOS") !== "darwin") {
     document.addEventListener("DOMContentLoaded", () => {
         const css = document.createElement("style");
         css.innerHTML = `.bg { 
-            background-image: url("legcord://assets/mockup.jpg"); 
+            background-image: url("relay://assets/mockup.jpg"); 
             background-repeat: round;
             height: 100%;
             width: 100%;

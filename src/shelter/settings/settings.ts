@@ -13,11 +13,11 @@ export function setRestartRequired() {
 }
 
 export function refreshSettings() {
-    store.settings = window.legcord.settings.getConfig();
+    store.settings = window.relay.settings.getConfig();
 }
 
 export function refreshThemes() {
-    store.themes = window.legcord.themes.getThemes();
+    store.themes = window.relay.themes.getThemes();
 }
 
 export function setConfig<K extends keyof Settings>(key: K, value: Settings[K], shouldRestart?: boolean) {
@@ -26,7 +26,7 @@ export function setConfig<K extends keyof Settings>(key: K, value: Settings[K], 
     if (shouldRestart) {
         isRestartRequired = true;
     }
-    window.legcord.settings.setConfig(key, value);
+    window.relay.settings.setConfig(key, value);
     refreshSettings();
 }
 
@@ -51,7 +51,7 @@ export function toggleMod(mod: ValidMods, enabled: boolean) {
 }
 
 export function isMinWindowsVersion(major: number, minor: number, build: number) {
-    const [sys_major, sys_minor, sys_build] = window.legcord.osRelease
+    const [sys_major, sys_minor, sys_build] = window.relay.osRelease
         .split(".")
         .map((val, _, __) => Number.parseInt(val, 10));
     return sys_major >= major && sys_minor >= minor && sys_build >= build;

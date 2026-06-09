@@ -225,7 +225,7 @@ function doAfterDefiningTheWindow(passedWindow: BrowserWindow): void {
     });
 
     passedWindow.webContents.on("page-title-updated", (e, title) => {
-        const legcordSuffix = " - Legcord";
+        const relaySuffix = " - Relay";
         const unreadMessages = getLang("title-unreadMessages");
 
         // Helper to extract ping count from title
@@ -265,11 +265,11 @@ function doAfterDefiningTheWindow(passedWindow: BrowserWindow): void {
             }
         }
 
-        // Update window title with Legcord suffix
-        if (!title.endsWith(legcordSuffix)) {
+        // Update window title with Relay suffix
+        if (!title.endsWith(relaySuffix)) {
             e.preventDefault();
             // Security: Use JSON.stringify to prevent code injection via title
-            const safeTitle = JSON.stringify(title.replace("Discord |", "") + legcordSuffix);
+            const safeTitle = JSON.stringify(title.replace("Discord |", "") + relaySuffix);
             void passedWindow.webContents.executeJavaScript(`document.title = ${safeTitle}`);
         }
     });
@@ -362,7 +362,7 @@ export function createWindow() {
         height: getWindowState("height") ?? 600,
         x: getWindowState("x"),
         y: getWindowState("y"),
-        title: "Legcord",
+        title: "Relay",
         show: false,
         darkTheme: true,
         icon: getConfig("customIcon") ?? path.join(import.meta.dirname, "../", "/assets/desktop.png"),

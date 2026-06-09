@@ -24,18 +24,18 @@ const {
 
 const settingsPages = [
     registerSection("divider"),
-    registerSection("header", "Legcord"),
-    registerSection("section", "legcord-settings", "Settings", SettingsPage, { icon: SettingsSidebarIcon }),
-    registerSection("section", "legcord-themes", "Themes", ThemesPage, { icon: ThemesSidebarIcon }),
-    registerSection("section", "legcord-plugins", "Plugins", PluginsPage, { icon: PluginsSidebarIcon }),
-    registerSection("section", "legcord-keybinds", "Keybinds", KeybindsPage, { icon: KeybindsSidebarIcon }),
-    registerSection("section", "legcord-games", "Games", RegisteredGamesPage, { icon: GamesSidebarIcon }),
+    registerSection("header", "Relay"),
+    registerSection("section", "relay-settings", "Settings", SettingsPage, { icon: SettingsSidebarIcon }),
+    registerSection("section", "relay-themes", "Themes", ThemesPage, { icon: ThemesSidebarIcon }),
+    registerSection("section", "relay-plugins", "Plugins", PluginsPage, { icon: PluginsSidebarIcon }),
+    registerSection("section", "relay-keybinds", "Keybinds", KeybindsPage, { icon: KeybindsSidebarIcon }),
+    registerSection("section", "relay-games", "Games", RegisteredGamesPage, { icon: GamesSidebarIcon }),
 ];
 
 function restartRequired(payload: { event: string; properties: { origin_pane: string } }) {
     if (payload.event === "settings_pane_viewed" && typeof payload.properties.origin_pane !== "undefined") {
         const pane = payload.properties.origin_pane;
-        if ((pane === "legcord-settings" || pane === "legcord-games") && isRestartRequired) {
+        if ((pane === "relay-settings" || pane === "relay-games") && isRestartRequired) {
             openConfirmationModal({
                 header: () => store.i18n["settings-restartRequired"],
                 body: () => store.i18n["settings-restartRequiredBody"],
@@ -43,7 +43,7 @@ function restartRequired(payload: { event: string; properties: { origin_pane: st
                 confirmText: store.i18n["settings-restart"],
                 cancelText: store.i18n["settings-restartLater"],
             }).then(
-                () => window.legcord.restart(),
+                () => window.relay.restart(),
                 () => console.log("restart skipped"),
             );
         }
@@ -54,9 +54,9 @@ export function onLoad() {
     refreshSettings();
     refreshThemes();
     // used for restart required dialog later
-    store.i18n = window.legcord.translations;
-    log("Legcord Settings");
-    window.legcord.settings.setLang(storesFlat.LocaleStore.locale);
+    store.i18n = window.relay.translations;
+    log("Relay Settings");
+    window.relay.settings.setLang(storesFlat.LocaleStore.locale);
     settingsPages;
     dispatcher.subscribe("TRACK", restartRequired);
 }

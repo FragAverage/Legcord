@@ -22,17 +22,12 @@ SOFTWARE.*/
 :root {
     --background-primary: #282b30;
     --background-secondary: rgba(255, 255, 255, 0.1);
-    --brand-experiment: #7289da;
+    --brand-experiment: #F5A623;
     --header-primary: #fff;
     --text-muted: #72767d;
 }
 
-@font-face {
-    font-family: Whitney;
-    font-weight: 400;
-    font-style: normal;
-    src: url(https://legcord.app/whitney_400.woff) format("woff");
-}
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&display=swap');
 
 html,
 body {
@@ -50,7 +45,7 @@ body {
 }
 
 * {
-    font-family: "Whitney", sans-serif;
+    font-family: "Fira Code", monospace;
     box-sizing: border-box;
     -webkit-user-select: none;
     user-select: none;

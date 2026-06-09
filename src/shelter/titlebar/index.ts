@@ -16,35 +16,35 @@ const titlebarNavControls = `
           </div>
 `;
 
-const settings = window.legcord.settings.getConfig();
+const settings = window.relay.settings.getConfig();
 
 function injectButtonControls() {
     const elem = document.createElement("div");
     elem.innerHTML = titlebarNavControls;
-    elem.id = "legcordNavControls";
+    elem.id = "relayNavControls";
     document.body.append(elem);
     const minimize = document.getElementById("minimize");
     const maximize = document.getElementById("maximize");
     const quit = document.getElementById("quit");
 
     minimize!.addEventListener("click", () => {
-        window.legcord.window.minimize();
+        window.relay.window.minimize();
     });
 
     maximize!.addEventListener("click", () => {
-        if (window.legcord.window.maximized() === true) {
-            window.legcord.window.unmaximize();
+        if (window.relay.window.maximized() === true) {
+            window.relay.window.unmaximize();
             document.body.removeAttribute("isMaximized");
-        } else if (window.legcord.window.isNormal() === true) {
-            window.legcord.window.maximize();
+        } else if (window.relay.window.isNormal() === true) {
+            window.relay.window.maximize();
         }
     });
     const minimizeToTray = settings.minimizeToTray;
     quit!.addEventListener("click", () => {
         if (minimizeToTray === true) {
-            window.legcord.window.hide();
+            window.relay.window.hide();
         } else if (minimizeToTray === false) {
-            window.legcord.window.quit();
+            window.relay.window.quit();
         }
     });
 }
@@ -54,18 +54,18 @@ function layerPush(payload: { type: string; component: string }) {
     if (payload.component === "USER_SETTINGS") {
         const elem = document.createElement("div");
         elem.innerHTML = titlebarOverlayHTML;
-        elem.id = "legcordTitlebar";
+        elem.id = "relayTitlebar";
         document.body.prepend(elem);
     }
 }
 
 function layerPop() {
     console.log("pop!");
-    document.getElementById("legcordTitlebar")?.remove();
+    document.getElementById("relayTitlebar")?.remove();
 }
 
 export function onLoad() {
-    log("Legcord Titlebar Controller");
+    log("Relay Titlebar Controller");
     switch (settings.windowStyle) {
         case "default":
             document.body.setAttribute("customTitlebar", "");

@@ -90,9 +90,9 @@ const vaapi: Preset = {
 /**
  * Load custom flags from JSON file in user data directory (cached after first load)
  * Path:
- *   - Windows: %APPDATA%\legcord\flags.json (typically C:\Users\{username}\AppData\Roaming\legcord\flags.json)
- *   - macOS: ~/Library/Application Support/legcord/flags.json
- *   - Linux: ~/.config/legcord/flags.json
+ *   - Windows: %APPDATA%\relay\flags.json (typically C:\Users\{username}\AppData\Roaming\relay\flags.json)
+ *   - macOS: ~/Library/Application Support/relay/flags.json
+ *   - Linux: ~/.config/relay/flags.json
  * Returns an empty preset if file doesn't exist or is invalid
  */
 function loadCustomFlags(): Preset {

@@ -10,7 +10,7 @@ async function checkForUpdates() {
     const response = await fetch("https://legcord.app/latest.json");
     const data = await response.json();
     const remoteVersion = data.version.replace(/\./g, ""); // easy to compare
-    if (remoteVersion > window.legcord.version.replace(/\./g, "")) {
+    if (remoteVersion > window.relay.version.replace(/\./g, "")) {
         return true;
     } else {
         return false;

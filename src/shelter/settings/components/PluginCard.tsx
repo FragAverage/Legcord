@@ -1,4 +1,4 @@
-import type { LegcordPluginInfo } from "../../../@types/legcordWindow.js";
+import type { RelayPluginInfo } from "../../../@types/relayWindow.js";
 import classes from "./PluginCard.module.css";
 
 const {
@@ -6,7 +6,7 @@ const {
 } = shelter;
 
 export function PluginCard(props: {
-    plugin: LegcordPluginInfo;
+    plugin: RelayPluginInfo;
     busy: boolean;
     onToggle: (enabled: boolean) => void;
     onReload: () => void;

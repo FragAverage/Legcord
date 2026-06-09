@@ -15,7 +15,7 @@ export function ThemesPage() {
     refreshThemes();
 
     function installTheme() {
-        window.legcord.themes.install(downloadUrl());
+        window.relay.themes.install(downloadUrl());
         setDownloadUrl("");
         setTimeout(() => {
             refreshThemes();
@@ -37,9 +37,9 @@ export function ThemesPage() {
                 onChange={(e: boolean) => {
                     console.log("Toggled quick CSS", e);
                     if (e) {
-                        window.legcord.themes.enableQuickCss();
+                        window.relay.themes.enableQuickCss();
                     } else {
-                        window.legcord.themes.disableQuickCss();
+                        window.relay.themes.disableQuickCss();
                     }
                     setConfig("quickCss", e);
                 }}
@@ -49,15 +49,15 @@ export function ThemesPage() {
             <div class={classes.buttonBox}>
                 <Button
                     size={ButtonSizes.LARGE}
-                    onClick={window.legcord.themes.openQuickCss}
+                    onClick={window.relay.themes.openQuickCss}
                     disabled={!settings.quickCss}
                 >
                     {t["themes-openQuickCss"]}
                 </Button>
-                <Button size={ButtonSizes.LARGE} onClick={window.legcord.themes.openImportPicker}>
+                <Button size={ButtonSizes.LARGE} onClick={window.relay.themes.openImportPicker}>
                     {t["themes-importFromFile"]}
                 </Button>
-                <Button size={ButtonSizes.LARGE} onClick={window.legcord.settings.openThemesFolder}>
+                <Button size={ButtonSizes.LARGE} onClick={window.relay.settings.openThemesFolder}>
                     {t["themes-openThemesFolder"]}
                 </Button>
             </div>

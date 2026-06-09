@@ -19,7 +19,7 @@ const Welcome = ({ onNext, t }: { onNext: () => void; t: () => Record<string, st
     <Motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} class="text-center">
         <Sparkles class="w-8 h-8 text-purple-400 mx-auto mb-4" />
         <h1 class="text-3xl font-bold text-white mb-4 bg-gradient-to-r from-purple-400 via-white to-purple-400 bg-clip-text text-transparent">
-            {t()?.["setup-welcomeTitle"] ?? "Welcome to Legcord"}
+            {t()?.["setup-welcomeTitle"] ?? "Welcome to Relay"}
         </h1>
         <p class="text-gray-400 mb-8">
             {t()?.["setup-welcomeSubtitle"] ?? "Let's get you set up with your perfect configuration."}
@@ -58,13 +58,13 @@ const WindowStyle = ({
             id: "native",
             titleKey: "setup-windowStyle-nativeTitle",
             descKey: "setup-windowStyle-nativeDesc",
-            screenshot: "legcord://assets/native.png",
+            screenshot: "relay://assets/native.png",
         },
         {
             id: "default",
             titleKey: "setup-windowStyle-customTitle",
             descKey: "setup-windowStyle-customDesc",
-            screenshot: "legcord://assets/custom.png",
+            screenshot: "relay://assets/custom.png",
         },
     ];
     const lang = t();
@@ -77,7 +77,7 @@ const WindowStyle = ({
                     {lang?.["setup-chooseWindowStyle"] ?? "Choose Window Style"}
                 </h2>
                 <p class="text-gray-400">
-                    {lang?.["setup-selectAppearance"] ?? "Select how Legcord appears on your machine"}
+                    {lang?.["setup-selectAppearance"] ?? "Select how Relay appears on your machine"}
                 </p>
             </div>
 
@@ -219,20 +219,20 @@ const Finish = ({ restart, t }: { restart: () => void; t: () => Record<string, s
         <h2 class="text-2xl font-bold text-white mb-4">{t()?.["setup-finishTitle"] ?? "You're All Set!"}</h2>
         <p class="text-gray-400 mb-6">
             {t()?.["setup-finishSubtitle"] ??
-                "Your Legcord configuration is complete and personalized to your preferences."}
+                "Your Relay configuration is complete and personalized to your preferences."}
         </p>
         <div class="p-4 rounded-xl bg-gray-800/40 border border-gray-700/30 mb-6">
             <Settings class="w-6 h-6 text-purple-400 mx-auto mb-2" />
             <p class="text-sm text-gray-400">
                 {t()?.["setup-finishSettingsNote"] ??
-                    "Need to make changes later? You'll find all these options in Discord's settings menu under Legcord."}
+                    "Need to make changes later? You'll find all these options in Discord's settings menu under Relay."}
             </p>
         </div>
         <Motion.button
             onClick={restart}
             class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-medium"
         >
-            {t()?.["setup-launchLegcord"] ?? "Launch Legcord"}
+            {t()?.["setup-launchRelay"] ?? "Launch Relay"}
         </Motion.button>
     </div>
 );
@@ -264,13 +264,13 @@ const ModSelector = ({
             id: "vencord",
             titleKey: "setup-vencordTitle",
             descKey: "setup-vencordDesc",
-            icon: "legcord://assets/vencord.png",
+            icon: "relay://assets/vencord.png",
         },
         {
             id: "equicord",
             titleKey: "setup-equicordTitle",
             descKey: "setup-equicordDesc",
-            icon: "legcord://assets/equicord.png",
+            icon: "relay://assets/equicord.png",
         },
     ];
     const lang = t();
@@ -284,7 +284,7 @@ const ModSelector = ({
                 </h2>
                 <p class="text-gray-400">
                     {lang?.["setup-modSelectorSubtitle"] ??
-                        "Legcord includes Shelter out of the box, but you can also choose another client mod if wanted."}
+                        "Relay includes Shelter out of the box, but you can also choose another client mod if wanted."}
                 </p>
             </div>
 

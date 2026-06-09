@@ -37,13 +37,13 @@ export const AboutPopup = (props: { close: () => void }) => {
 
     return (
         <ModalRoot size={ModalSizes.MEDIUM} class={classes.modal}>
-            <ModalHeader close={props.close}>About Legcord</ModalHeader>
+            <ModalHeader close={props.close}>About Relay</ModalHeader>
             <ModalBody>
                 <div class={classes.aboutContainer}>
                     <div class={classes.aboutHeader}>
-                        <h2 class={classes.aboutTitle}>Legcord</h2>
+                        <h2 class={classes.aboutTitle}>Relay</h2>
                         <p class={classes.aboutDescription}>
-                            Legcord is a free and open-source Discord client that offers a personalized experience with
+                            Relay is a free and open-source Discord client that offers a personalized experience with
                             advanced features, better performance, and a modern design. Developed by the community, for
                             the community.
                         </p>

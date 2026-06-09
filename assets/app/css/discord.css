@@ -1,5 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&display=swap');
+
 * {
     outline: none;
+}
+
+:root {
+    --font-primary: "Fira Code", monospace !important;
+    --font-display: "Fira Code", monospace !important;
+    --font-headline: "Fira Code", monospace !important;
+    --font-code: "Fira Code", monospace !important;
+}
+
+body, p, span, div, input, textarea, select, button, a, h1, h2, h3, h4, h5, h6, label, li, td, th {
+    font-family: "Fira Code", monospace !important;
 }
 [class^="socialLinks-"] + [class^="info-"] {
     padding-right: 0;

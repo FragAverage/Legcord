@@ -3,15 +3,15 @@ const { ipcRenderer, webFrame } = require("electron");
 import type { ModBundle } from "../../../@types/ModBundle.js";
 
 const requiredPlugins: Record<string, [string, { isVisible: boolean; allowedActions: Record<string, true> }]> = {
-    "legcord-arrpc": ["legcord://plugins/rpc/", { isVisible: false, allowedActions: {} }],
-    "legcord-settings": ["legcord://plugins/settings/", { isVisible: false, allowedActions: {} }],
-    "legcord-power": ["legcord://plugins/power/", { isVisible: false, allowedActions: {} }],
-    "legcord-screenshare": ["legcord://plugins/screenshare/", { isVisible: false, allowedActions: {} }],
-    "legcord-titlebar": ["legcord://plugins/titlebar/", { isVisible: false, allowedActions: {} }],
+    "relay-arrpc": ["relay://plugins/rpc/", { isVisible: false, allowedActions: {} }],
+    "relay-settings": ["relay://plugins/settings/", { isVisible: false, allowedActions: {} }],
+    "relay-power": ["relay://plugins/power/", { isVisible: false, allowedActions: {} }],
+    "relay-screenshare": ["relay://plugins/screenshare/", { isVisible: false, allowedActions: {} }],
+    "relay-titlebar": ["relay://plugins/titlebar/", { isVisible: false, allowedActions: {} }],
 };
 if (process.platform === "darwin") {
-    requiredPlugins["legcord-touchbar"] = [
-        "legcord://plugins/touchbar/",
+    requiredPlugins["relay-touchbar"] = [
+        "relay://plugins/touchbar/",
         { isVisible: true, allowedActions: { toggle: true } },
     ];
 }
